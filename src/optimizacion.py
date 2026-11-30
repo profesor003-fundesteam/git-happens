@@ -1,3 +1,8 @@
+"""
+optimización.py - mochila (PD) y ahorro voraz.
+Responsable: Integrante 3
+"""
+
 from src.modelos import Deseo, MetaAhorro
 
 def mochila(deseos, presupuesto):
