@@ -1,0 +1,86 @@
+# Tema visual de FinanzApp
+# Paleta inspirada en apps de finanzas: azul marino + verde esmeralda,
+# fondo gris muy claro y tarjetas blancas.
+# Tipografías (en static/fonts/, funcionan sin internet):
+#   Inter (texto) · Manrope (títulos y cifras) · JetBrains Mono (código)
+
+[server]
+headless = true
+enableStaticServing = true
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "light"
+primaryColor = "#0E7C66"
+backgroundColor = "#F6F7F9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#101828"
+borderColor = "#E4E7EC"
+dataframeBorderColor = "#EAECF0"
+dataframeHeaderBackgroundColor = "#F9FAFB"
+dataframeHeaderTextColor = "#475467"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "10px"
+linkColor = "#0E7C66"
+greenColor = "#12A150"
+redColor = "#E5484D"
+blueColor = "#3E7BFA"
+orangeColor = "#F5A524"
+font = "Inter, sans-serif"
+headingFont = "Manrope, Inter, sans-serif"
+codeFont = "'JetBrains Mono', monospace"
+baseFontSize = 15
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+metricValueFontWeight = 700
+chartCategoricalColors = ["#0B1B33", "#0E7C66", "#3E7BFA", "#F5A524", "#E5484D", "#8B5CF6", "#14B8A6", "#94A3B8"]
+
+[theme.sidebar]
+backgroundColor = "#0B1B33"
+secondaryBackgroundColor = "#13284A"
+textColor = "#E6EAF2"
+primaryColor = "#34D399"
+borderColor = "#1E3558"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/fonts/manrope-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/fonts/manrope-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/fonts/manrope-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/fonts/manrope-latin-800-normal.woff2"
+weight = 800
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-500-normal.woff2"
+weight = 500

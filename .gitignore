@@ -10,3 +10,9 @@ __pycache__/
 # Configuración local del editor de código
 .vscode/
 .idea/
+
+# Clave de la API de IA: NUNCA subir
+.env
+
+# Streamlit
+.streamlit/secrets.toml
