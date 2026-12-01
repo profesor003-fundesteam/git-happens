@@ -73,13 +73,13 @@ if top:
 
 # Comparación de algoritmos
 es.seccion("Comparación de tiempos", "Burbuja O(n²) vs. merge y quick sort O(n log n)")
-comparar = ui.funcion_del_equipo("rendimiento", "comparar_algoritmos")
+comparar = ui.funcion_del_equipo("ordenamiento", "comparar")
 if not ui.esta_implementado(comparar):
     ui.aviso_pendiente("Integrante 2", "La comparación de tiempos")
 elif st.button("Medir algoritmos", type="primary", icon=":material/timer:"):
     with st.spinner("Midiendo... burbuja puede tardar unos segundos"):
         tiempos = ui.llamar("Integrante 2", "La comparación de tiempos", comparar, gestor.transacciones)
-    if tiempos:
+    if tiempos is not None and not tiempos.empty:
         t = pd.DataFrame(tiempos)
         fig = go.Figure()
         for i, col in enumerate(c for c in t.columns if c != "n"):
