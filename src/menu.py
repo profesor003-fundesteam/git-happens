@@ -113,16 +113,16 @@ def opcion_ordenar(gestor):
 
 @pendiente_de("Integrante 4")
 def opcion_resumen(gestor):
-    from src import analisis, graficas
+    from src import analisis
     df = gestor.dataframe()
     resumen = analisis.resumen_mensual(df)
     print("\n  Resumen de los últimos 6 meses:")
     print(resumen.tail(6).to_string(index=False))
     print("\n  Gasto por categoría (último mes):")
     print(analisis.gasto_por_categoria(df, ultimo_mes(gestor)).to_string(index=False))
-    rutas = [graficas.grafica_categorias(df, ultimo_mes(gestor)),
-             graficas.grafica_ingresos_vs_gastos(df),
-             graficas.grafica_ahorro_mensual(df)]
+    rutas = [analisis.grafica_categorias(df, ultimo_mes(gestor)),
+             analisis.grafica_ingresos_vs_gastos(df),
+             analisis.grafica_ahorro_mensual(df)]
     print("\n  Gráficas guardadas en:")
     for r in rutas:
         print(f"   - {r}")
@@ -134,8 +134,8 @@ def _presupuesto_sugerido(gestor):
 
 @pendiente_de("Integrante 3")
 def opcion_que_comprar(gestor):
-    from src import optimizacion
-    optimizacion.mochila([], 0)                         # prueba rápida: ¿ya está implementado?
+    from src import ordenamiento
+    ordenamiento.mochila([], 0)                         # prueba rápida: ¿ya está implementado?
     deseos = datos.cargar_deseos()
     if not deseos:
         print("\n  No hay deseos en data/processed/lista_deseos.csv")
@@ -143,7 +143,7 @@ def opcion_que_comprar(gestor):
     sugerido = _presupuesto_sugerido(gestor)
     presupuesto = pedir(f"  Presupuesto (Enter = {formato_moneda(sugerido)}): ",
                         datos.validar_monto, por_defecto=sugerido)
-    elegidos, prioridad, sobrante = optimizacion.mochila(deseos, presupuesto)
+    elegidos, prioridad, sobrante = ordenamiento.mochila(deseos, presupuesto)
     print(f"\n  Con {formato_moneda(presupuesto)} te conviene comprar:")
     for d in elegidos:
         print(f"   - {d.nombre} ({formato_moneda(d.precio)}, prioridad {d.prioridad})")
@@ -152,13 +152,13 @@ def opcion_que_comprar(gestor):
 
 @pendiente_de("Integrante 3")
 def opcion_plan_ahorro(gestor):
-    from src import optimizacion
-    optimizacion.plan_ahorro_voraz(0, [])               # prueba rápida: ¿ya está implementado?
+    from src import ordenamiento
+    ordenamiento.plan_ahorro_voraz(0, [])               # prueba rápida: ¿ya está implementado?
     metas = datos.cargar_metas()
     sugerido = _presupuesto_sugerido(gestor)
     sobrante = pedir(f"  Dinero para ahorrar (Enter = {formato_moneda(sugerido)}): ",
                      datos.validar_monto, por_defecto=sugerido)
-    plan = optimizacion.plan_ahorro_voraz(sobrante, metas)
+    plan = ordenamiento.plan_ahorro_voraz(sobrante, metas)
     print("\n  Plan de ahorro:")
     for meta, monto in plan.items():
         print(f"   - {meta:<20} {formato_moneda(monto)}")

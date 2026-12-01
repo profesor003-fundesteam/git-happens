@@ -64,6 +64,15 @@ def test_detectar_atipicos():
     assert atipicos.iloc[0]["monto"] == 150
 
 
+def test_movimientos():
+    df = datos_prueba()
+    gastos_julio = analisis.movimientos(df, mes="2018-07", tipo="Gastos")
+    assert len(gastos_julio) == 4
+    assert list(gastos_julio["monto"]) == [300, 4, 3, 2]          # de mayor a menor
+    assert len(analisis.movimientos(df, mes="2018-08", categoria="Hogar")) == 1
+    assert len(analisis.movimientos(df, mes="2018-07", solo_hormiga=True)) == 3
+
+
 def test_resumen_para_ia():
     d = analisis.resumen_para_ia(datos_prueba(), "2018-08")
     assert d["mes"] == "2018-08"

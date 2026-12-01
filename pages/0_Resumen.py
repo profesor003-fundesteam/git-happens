@@ -92,11 +92,11 @@ es.tarjetas_modulos([
     ("Integrante 1", "Datos, clases, pila y cola", True),
     ("Integrante 2", "Ordenamiento", ui.esta_implementado(f("ordenamiento", "quick_sort"))),
     ("Integrante 2", "Comparación de tiempos", ui.esta_implementado(f("ordenamiento", "comparar"))),
-    ("Integrante 3", "Mochila (qué comprar)", ui.esta_implementado(f("optimizacion", "mochila"))),
-    ("Integrante 3", "Plan de ahorro voraz", ui.esta_implementado(f("optimizacion", "plan_ahorro_voraz"))),
+    ("Integrante 3", "Mochila (qué comprar)", ui.esta_implementado(f("ordenamiento", "mochila"))),
+    ("Integrante 3", "Plan de ahorro voraz", ui.esta_implementado(f("ordenamiento", "plan_ahorro_voraz"))),
     ("Integrante 3", "Asesor IA", ui.esta_implementado(f("asesor_ia", "pedir_consejo"))),
     ("Integrante 4", "Análisis con pandas", ui.esta_implementado(f("analisis", "resumen_mensual"))),
-    ("Integrante 4", "Gráficas para el PPT", ui.esta_implementado(f("graficas", "grafica_categorias"))),
+    ("Integrante 4", "Gráficas para el PPT", ui.esta_implementado(f("analisis", "grafica_categorias"))),
 ])
 
 with st.expander("Librerías requeridas", icon=":material/build:"):

@@ -233,6 +233,20 @@ def etiquetas_espaciadas(fig, etiquetas, maximo=8):
     fig.update_xaxes(tickmode="array", tickvals=etiquetas[::paso], ticktext=etiquetas[::paso], tickangle=0)
 
 
-def mostrar_grafica(fig, alto=340):
+def mostrar_grafica(fig, alto=340, clave=None):
+    """Dibuja la gráfica. Con `clave`, se puede hacer clic en ella y devuelve lo que se eligió."""
     fig.update_layout(height=alto)
-    st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+    if clave is None:
+        st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+        return None
+    return st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False},
+                           key=clave, on_select="rerun", selection_mode="points")
+
+
+def punto_elegido(evento):
+    """Primer punto en el que se hizo clic, o None si no hay ninguno."""
+    try:
+        puntos = evento["selection"]["points"]
+    except (TypeError, KeyError):
+        return None
+    return puntos[0] if puntos else None

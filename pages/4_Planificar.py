@@ -2,7 +2,7 @@
 import pandas as pd
 import streamlit as st
 
-from src import optimizacion, datos
+from src import ordenamiento, datos
 from src.config import ARCHIVO_DESEOS, ARCHIVO_METAS
 from src.modelos import Deseo, MetaAhorro, formato_moneda
 import utils.ui_utils as ui
@@ -50,7 +50,7 @@ with tab_comprar:
         deseos = [Deseo(r.nombre, r.precio, r.prioridad) for r in editado.dropna().itertuples()]
         if st.button("Calcular mejor compra", type="primary", disabled=not deseos, width="stretch",
                      icon=":material/calculate:"):
-            res = ui.llamar("Integrante 3", "La recomendación de compra", optimizacion.mochila, deseos, presupuesto)
+            res = ui.llamar("Integrante 3", "La recomendación de compra", ordenamiento.mochila, deseos, presupuesto)
             if res is not None:
                 elegidos, prioridad, sobrante = res
                 if not elegidos:
@@ -92,7 +92,7 @@ with tab_ahorro:
         metas = [MetaAhorro(r.meta, r.monto_objetivo, r.prioridad) for r in metas_ed.dropna().itertuples()]
         if st.button("Calcular plan de ahorro", type="primary", disabled=not metas, width="stretch",
                      icon=":material/calculate:"):
-            plan = ui.llamar("Integrante 3", "El plan de ahorro", optimizacion.plan_ahorro_voraz, dinero, metas)
+            plan = ui.llamar("Integrante 3", "El plan de ahorro", ordenamiento.plan_ahorro_voraz, dinero, metas)
             if plan is not None:
                 objetivos = {m.nombre: m.monto_objetivo for m in metas}
                 for nombre, asignado in plan.items():
